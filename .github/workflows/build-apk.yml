@@ -38,12 +38,13 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Decode signing key
+      -       - name: Decode signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.FITNEXA_KEYSTORE_BASE64 }}
         run: |
           mkdir -p android/app
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/fitnexa-release.jks
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/fitnexa-release.jks
+          test -s android/app/fitnexa-release.jks
 
       - name: Build Signed Release APK
         working-directory: android
