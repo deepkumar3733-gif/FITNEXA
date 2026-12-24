@@ -225,7 +225,7 @@ cd android
 The generated APK will be located at:
 
 ```text
-android/app/build/outputs/apk/debug/app-release.apk
+android/app/build/outputs/apk/release/app-release.apk
 ```
 
 ---
