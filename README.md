@@ -19,11 +19,12 @@
 [![Capacitor](https://img.shields.io/badge/Capacitor-9.2.1-119EFF.svg)](https://capacitorjs.com/)
 [![Firebase](https://img.shields.io/badge/Firebase-Integrated-FFCA28.svg)](https://firebase.google.com/)
 [![AI](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2.svg)](https://ai.google.dev/)
-[![Build Android APK](https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/deepkumar3733-gif/FITNEXA/actions)
 
-<br/>
+[![Download APK](https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-debug.apk)
 
-### 📲 [**Download FITNEXA Debug APK (GitHub Actions)**](https://github.com/deepkumar3733-gif/FITNEXA/actions)
+### 📲 **[DOWNLOAD FITNEXA ANDROID APK](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-debug.apk)**
+
+[View All Releases](https://github.com/deepkumar3733-gif/FITNEXA/releases)
 
 </div>
 
@@ -33,7 +34,7 @@
 
 Most fitness apps scatter everything across separate tools — one app for workouts, another for tracking water, and a generic chatbot somewhere else for advice. **FITNEXA** brings it all together in one clean, dark-themed experience.
 
-Built with **React 19**, **TypeScript**, **Firebase**, and **Google Gemini AI**, FITNEXA acts as a personal fitness companion that works across both **Web** and **Android** (via Capacitor 9). Whether you're following a beginner-friendly full-body movement routine, planning your own workouts, logging daily hydration, or chatting with an AI trainer, everything stays synced in real time.
+Built with **React 19**, **TypeScript**, **Firebase**, and **Google Gemini AI**, FITNEXA acts as a personal fitness companion that works across both **Web** and **Android** (via Capacitor 9). Whether you're following a beginner-friendly movement routine, planning your own workouts, logging daily hydration, or chatting with an AI trainer, everything stays synced in real time.
 
 ---
 
@@ -61,37 +62,51 @@ Built with **React 19**, **TypeScript**, **Firebase**, and **Google Gemini AI**,
 
 Want to try FITNEXA on your Android device without building it yourself?
 
-👉 **[Open GitHub Actions & Download `FITNEXA-debug-apk`](https://github.com/deepkumar3733-gif/FITNEXA/actions)**
+### Download
 
-**To install:**
-1. Open the link above and click on the latest successful workflow run
-2. Download the `FITNEXA-debug-apk` artifact and extract the `.apk` file
-3. On your Android device, open the downloaded file
-4. If prompted, allow installation from unknown sources (Settings → Security)
-5. Tap **Install**
+👉 **[CLICK HERE TO DOWNLOAD FITNEXA APK](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-debug.apk)**
 
-> **Note:** The current workflow generates a debug APK, and the AI Trainer requires the Express backend to be deployed online to work inside the standalone Android app.
+You can also browse all available versions:
+
+**[FITNEXA GitHub Releases](https://github.com/deepkumar3733-gif/FITNEXA/releases)**
+
+### Installation
+
+1. Open the download link on your Android device.
+2. Download the latest `app-debug.apk`.
+3. Open the downloaded APK file.
+4. If prompted, allow installation from this source in Android settings.
+5. Tap **Install**.
+6. Open FITNEXA.
+
+> **Note:** This is a debug APK. The AI Trainer requires the online Express backend to be deployed and configured correctly to work in the standalone Android app.
 
 ---
 
 ## Features
 
 ### 🤖 AI Fitness Trainer
+
 Interactive fitness and wellness conversations powered by the **Google Gemini API**. Ask questions about beginner-friendly exercises, hydration, recovery, or balanced meal ideas — backed by your saved profile context for more relevant guidance.
 
 ### 🏋️ Workout Tracking & Planner
+
 Browse the built-in exercise library (e.g., *Full Body Movement*), run live exercise timers, track session duration, and mark workouts complete. Want your own routine? Create, edit, and delete custom workout plans right inside the Workout Planner.
 
 ### 🥗 Nutrition & Hydration
+
 Track your daily water intake glass by glass with one tap (`+ Add Glass` / `− Remove`), explore simple meal ideas organized by Breakfast, Lunch, Dinner, and Snacks, and get practical wellness tips without restrictive diet rules.
 
 ### 📊 Progress Dashboard
-Keep all your consistency metrics in one place — completed workouts, total workout minutes, and water glasses logged — all stored and synced via **Firebase Firestore**.
+
+Keep your consistency metrics in one place — completed workouts, total workout minutes, and water glasses logged — all stored and synced via **Firebase Firestore**.
 
 ### 👤 Personal Profile & Auth
+
 Full email/password registration, login, and forgot-password flow powered by **Firebase Authentication**. Manage your name, age, height, weight, experience level, workout location, fitness interest, daily activity, and upload or remove a profile photo.
 
 ### 🌌 Modern 3D Destination Navigation
+
 Dark UI with neon green accents and an interactive 3D-inspired destination hub connecting all five core sections smoothly across desktop and mobile screens.
 
 ---
@@ -109,7 +124,7 @@ Dark UI with neon green accents and an interactive 3D-inspired destination hub c
 | AI | Google Gemini API | Intelligent fitness & wellness assistant |
 | Backend | Node.js + Express.js | Keeps Gemini API keys safely off the frontend |
 | Mobile | Capacitor 9.2.1 | Packages the React web app as an Android APK |
-| CI/CD | GitHub Actions | Automated Android debug APK builds on push |
+| CI/CD | GitHub Actions | Automated Android debug APK builds and releases |
 
 ---
 
@@ -117,69 +132,101 @@ Dark UI with neon green accents and an interactive 3D-inspired destination hub c
 
 FITNEXA pairs a React + TypeScript frontend with Firebase for auth/data and a lightweight Express backend to handle Google Gemini API calls securely.
 
-    FITNEXA
-      |
-      +-- React Frontend (src/App.tsx)
-      |     +-- Firebase Auth (Login / Signup / Reset)
-      |     +-- Cloud Firestore (Users, Workouts, Progress, Water)
-      |     +-- 3D Navigation Hub
-      |
-      +-- Express API (server/server.js)
-            +-- Google Gemini API
+```text
+FITNEXA
+  |
+  +-- React Frontend (src/App.tsx)
+  |     |
+  |     +-- Firebase Auth (Login / Signup / Reset)
+  |     +-- Cloud Firestore (Users, Workouts, Progress, Water)
+  |     +-- 3D Navigation Hub
+  |
+  +-- Express API (server/server.js)
+        |
+        +-- Google Gemini API
+```
 
 **Android Build Pipeline:**
-React + TypeScript → Vite Build → Capacitor 9 → Android Project → GitHub Actions → APK
+
+React + TypeScript → Vite Build → Capacitor 9 → Android Project → GitHub Actions → APK → GitHub Releases
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 24 or newer
 - npm & Git
-- A Firebase project ([console.firebase.google.com](https://console.firebase.google.com/))
-- A Google Gemini API key ([aistudio.google.com/apikey](https://aistudio.google.com/apikey))
+- A Firebase project ([Firebase Console](https://console.firebase.google.com/))
+- A Google Gemini API key ([Google AI Studio](https://aistudio.google.com/apikey))
 
 ### Setup
 
 **1. Clone the repository**
-    git clone https://github.com/deepkumar3733-gif/FITNEXA.git
-    cd FITNEXA
+
+```bash
+git clone https://github.com/deepkumar3733-gif/FITNEXA.git
+cd FITNEXA
+```
 
 **2. Install dependencies**
-    npm install
+
+```bash
+npm install
+```
 
 **3. Configure Firebase**
-- Enable **Firebase Authentication** (Email/Password) and **Cloud Firestore** in your Firebase project
-- Add your Firebase config to `src/firebase.ts`
+
+- Enable **Firebase Authentication** (Email/Password) and **Cloud Firestore** in your Firebase project.
+- Add your Firebase configuration to `src/firebase.ts`.
 
 **4. Configure Gemini AI**
+
 Create a `.env` file in the project root:
-    GEMINI_API_KEY=your_gemini_api_key
-    GEMINI_MODEL=gemini-2.5-flash
-    GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
+```
 
 > ⚠️ Never commit your `.env` file or private API keys to GitHub.
 
 **5. Start the Backend**
-    node server/server.js
+
+```bash
+node server/server.js
+```
+
 Runs on `http://localhost:3001`.
 
 **6. Start the Frontend**
+
 In a second terminal:
-    npm run dev
+
+```bash
+npm run dev
+```
+
 Open `http://localhost:5173`.
 
 ---
 
 ## Building the Android APK Manually
 
-    npm run build
-    npx cap sync android
-    cd android
-    ./gradlew assembleDebug
+```bash
+npm run build
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
 
-The generated APK will be located at `android/app/build/outputs/apk/debug/app-debug.apk`.
+The generated APK will be located at:
+
+```text
+android/app/build/outputs/apk/debug/app-debug.apk
+```
 
 ---
 
@@ -193,7 +240,8 @@ The generated APK will be located at `android/app/build/outputs/apk/debug/app-de
 - [x] Progress dashboard & personal profile
 - [x] Capacitor 9 Android integration
 - [x] GitHub Actions automated APK workflow
-- [ ] Online AI backend deployment
+- [x] GitHub Releases download link
+- [ ] Online AI backend deployment and Android integration verification
 - [ ] Signed production APK release
 - [ ] More detailed progress analytics & charts
 - [ ] Google Play Store release
@@ -202,21 +250,26 @@ The generated APK will be located at `android/app/build/outputs/apk/debug/app-de
 
 ## Project Structure at a Glance
 
-    FITNEXA/
-    ├── .github/workflows/build-apk.yml   # Automated APK CI/CD workflow
-    ├── android/                          # Capacitor Android project
-    ├── Screenshot/                       # App screenshots for README
-    ├── server/server.js                  # Express backend for Gemini AI
-    ├── src/
-    │   ├── App.tsx                       # Main application & views
-    │   ├── App.css                       # Dark theme & 3D navigation styles
-    │   └── firebase.ts                   # Firebase initialization
-    ├── public/
-    ├── capacitor.config.ts
-    ├── package.json
-    ├── tsconfig.json
-    ├── vite.config.ts
-    └── README.md
+```text
+FITNEXA/
+├── .github/
+│   └── workflows/
+│       └── build-apk.yml       # Automated APK CI/CD workflow
+├── android/                    # Capacitor Android project
+├── Screenshot/                 # App screenshots for README
+├── server/
+│   └── server.js               # Express backend for Gemini AI
+├── src/
+│   ├── App.tsx                 # Main application & views
+│   ├── App.css                 # Dark theme & 3D navigation styles
+│   └── firebase.ts             # Firebase initialization
+├── public/
+├── capacitor.config.ts
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
 
 ---
 
@@ -235,7 +288,9 @@ No open-source license has been selected for this repository yet.
 <div align="center">
 
 Built with 💚 by **Deepak**
+
 <br/>
+
 BS Mathematics with AI · 2026
 
 <br/>
