@@ -1,3 +1,11 @@
+import { Capacitor } from '@capacitor/core'
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication'
+
+import {
+  GoogleAuthProvider,
+  signInWithCredential,
+  signInWithPopup,
+} from 'firebase/auth'
 import {
   useEffect,
   useState,
@@ -637,6 +645,90 @@ function App() {
     } catch (error) {
       console.error(error)
       alert('Unable to remove photo.')
+    }
+  }
+
+  // GOOGLE SIGN-IN
+
+  async function handleGoogleSignIn() {
+    setAuthError('')
+    setAuthMessage('')
+    setAuthLoading(true)
+
+    try {
+      let signedInUser: User
+
+      if (Capacitor.isNativePlatform()) {
+        const result = await FirebaseAuthentication.signInWithGoogle({
+          skipNativeAuth: false,
+        })
+
+        const idToken = result.credential?.idToken
+
+        if (!idToken) {
+          throw new Error('Google sign-in did not return an ID token. Please try again.')
+        }
+
+        const credential = GoogleAuthProvider.credential(idToken)
+        const authResult = await signInWithCredential(auth, credential)
+        signedInUser = authResult.user
+      } else {
+        const authResult = await signInWithPopup(
+          auth,
+          new GoogleAuthProvider()
+        )
+        signedInUser = authResult.user
+      }
+
+      const userRef = doc(db, 'users', signedInUser.uid)
+      const userSnapshot = await getDoc(userRef)
+
+      if (!userSnapshot.exists()) {
+        await setDoc(userRef, {
+          profileName: signedInUser.displayName || '',
+          email: signedInUser.email || '',
+          profileImage: signedInUser.photoURL || '',
+          ...emptyProfile,
+          water: 0,
+          completedWorkouts: 0,
+          workoutMinutes: 0,
+          activityHistory: [],
+        })
+      } else {
+        await setDoc(
+          userRef,
+          {
+            email: signedInUser.email || '',
+            profileName:
+              userSnapshot.data().profileName ||
+              signedInUser.displayName ||
+              '',
+          },
+          { merge: true }
+        )
+      }
+
+      setPage('navigation')
+    } catch (error: unknown) {
+      const firebaseError = error as {
+        code?: string
+        message?: string
+      }
+
+      if (
+        firebaseError.code === 'SIGN_IN_CANCELED' ||
+        firebaseError.code === 'auth/popup-closed-by-user'
+      ) {
+        setAuthError('Google sign-in was cancelled.')
+      } else {
+        setAuthError(
+          firebaseError.message || 'Google sign-in failed. Please try again.'
+        )
+      }
+
+      console.error('Google sign-in error:', error)
+    } finally {
+      setAuthLoading(false)
     }
   }
 
@@ -1293,6 +1385,24 @@ function App() {
                     : 'Send Reset Link'}
             </button>
           </form>
+
+          {authMode !== 'forgot' && (
+            <>
+              <div className="auth-divider">
+                <span>OR CONTINUE WITH</span>
+              </div>
+
+              <button
+                type="button"
+                className="auth-google-button"
+                onClick={handleGoogleSignIn}
+                disabled={authLoading}
+              >
+                <span className="google-icon">G</span>
+                {authLoading ? 'Please wait...' : 'Continue with Google'}
+              </button>
+            </>
+          )}
 
           {authMode === 'signup' && (
             <p className="auth-note">
