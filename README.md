@@ -124,17 +124,7 @@ Built with a dark interface, modern visual elements, and a distinctive 3D naviga
 |:---:|:---:|:---:|
 | <img src="./screenshots/nutrition.png" alt="Nutrition Screen" width="260"/> | <img src="./screenshots/progress.png" alt="Progress Screen" width="260"/> | <img src="./screenshots/profile.png" alt="Profile Screen" width="260"/> |
 
-</div>
 
-| Home Dashboard | Workout Section | AI Trainer |
-|:---:|:---:|:---:|
-| Add screenshot | Add screenshot | Add screenshot |
-
-| Nutrition | Progress | Profile |
-|:---:|:---:|:---:|
-| Add screenshot | Add screenshot | Add screenshot |
-
-</div>
 
 ---
 
