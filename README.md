@@ -20,9 +20,9 @@
 [![Firebase](https://img.shields.io/badge/Firebase-Integrated-FFCA28.svg)](https://firebase.google.com/)
 [![AI](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2.svg)](https://ai.google.dev/)
 
-[![Download APK](https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-debug.apk)
+[![Download APK](https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-release.apk)
 
-### 📲 **[DOWNLOAD FITNEXA ANDROID APK](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-debug.apk)**
+### 📲 **[DOWNLOAD FITNEXA ANDROID APK](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-release.apk)**
 
 [View All Releases](https://github.com/deepkumar3733-gif/FITNEXA/releases)
 
@@ -64,7 +64,7 @@ Want to try FITNEXA on your Android device without building it yourself?
 
 ### Download
 
-👉 **[CLICK HERE TO DOWNLOAD FITNEXA APK](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-debug.apk)**
+👉 **[CLICK HERE TO DOWNLOAD FITNEXA APK](https://github.com/deepkumar3733-gif/FITNEXA/releases/latest/download/app-release.apk)**
 
 You can also browse all available versions:
 
@@ -73,7 +73,7 @@ You can also browse all available versions:
 ### Installation
 
 1. Open the download link on your Android device.
-2. Download the latest `app-debug.apk`.
+2. Download the latest `app-release.apk`.
 3. Open the downloaded APK file.
 4. If prompted, allow installation from this source in Android settings.
 5. Tap **Install**.
@@ -225,7 +225,7 @@ cd android
 The generated APK will be located at:
 
 ```text
-android/app/build/outputs/apk/debug/app-debug.apk
+android/app/build/outputs/apk/debug/app-release.apk
 ```
 
 ---
