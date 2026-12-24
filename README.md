@@ -114,9 +114,17 @@ Built with a dark interface, modern visual elements, and a distinctive 3D naviga
 
 ## 🖼️ Screenshots
 
-Screenshots will be added here as the application develops.
-
 <div align="center">
+
+| Home Dashboard | Workout Section | AI Trainer |
+|:---:|:---:|:---:|
+| Add screenshot | <img src="./screenshots/workouts.png" alt="Workouts Screen" width="260"/> | <img src="./screenshots/ai-trainer.png" alt="AI Trainer Screen" width="260"/> |
+
+| Nutrition | Progress | Profile |
+|:---:|:---:|:---:|
+| <img src="./screenshots/nutrition.png" alt="Nutrition Screen" width="260"/> | <img src="./screenshots/progress.png" alt="Progress Screen" width="260"/> | <img src="./screenshots/profile.png" alt="Profile Screen" width="260"/> |
+
+</div>
 
 | Home Dashboard | Workout Section | AI Trainer |
 |:---:|:---:|:---:|
